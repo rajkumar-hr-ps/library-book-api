@@ -1,0 +1,72 @@
+version: 1.0
+
+language: nodejs
+node_version: 18
+
+project_type: rest_api
+framework: express
+
+build:
+  commands:
+    - npm install
+
+test:
+  commands:
+    - npm test
+  timeout: 300
+
+run:
+  commands:
+    - npm start
+  port: 3000
+  timeout: 30
+
+files:
+  readonly:
+    - package.json
+    - test/
+    - README.md
+  editable:
+    - handlers/
+    - validators/
+    - routes/
+    - app.js
+    - server.js
+
+environment:
+  NODE_ENV: test
+  PORT: 3000
+
+scoring:
+  total_points: 50
+  test_cases: 5
+  
+time_limit: 1800
+
+difficulty: easy
+
+tags:
+  - rest-api
+  - express
+  - validation
+  - crud
+  - debugging
+  - http-status-codes
+  - filtering
+  - error-handling
+
+description: "Debug a library book management REST API with issues in filtering, validation, and HTTP status codes"
+
+metadata:
+  focus_areas:
+    - filtering
+    - validation 
+    - error handling
+    - crud
+    - data integrity
+  skills_tested:
+    - JavaScript array methods
+    - HTTP status codes
+    - Input validation
+    - REST API conventions
+    - Debugging logic errors
